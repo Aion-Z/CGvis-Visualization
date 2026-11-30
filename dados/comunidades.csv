@@ -1,0 +1,14 @@
+sex,community,name,color,neurons,matches female
+female,0,Optic lobe (R),#2a78d6,44811,
+female,1,Optic lobe (L),#eb6834,43368,
+female,2,Mushroom body,#1baf7a,14906,
+female,3,Central brain 1,#eda100,14313,
+female,4,Central brain 2,#e87ba4,7764,
+female,5,Mechanosensory,#008300,4266,
+female,6,Central complex,#4a3aa7,2923,
+male,0,Optic lobe (R),#2a78d6,49978,0.0
+male,1,Optic lobe (L),#eb6834,49314,1.0
+male,2,Mushroom body,#1baf7a,17909,2.0
+male,3,Central brain 1,#eda100,14064,3.0
+male,4,Central brain 2,#e87ba4,9062,4.0
+male,5,Central complex,#4a3aa7,3025,6.0
