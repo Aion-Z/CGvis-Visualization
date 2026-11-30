@@ -17,11 +17,10 @@
 > - Se houver mais de um conjunto de dados, liste todos separadamente.
 > - Para cada conjunto de dados, inclua também uma **descrição curta** explicando os dados.
 
-1. **Dataset 1**: <mark>`Drosophila Conectome`</mark>
+1. **Dataset 1**: <mark>[neuPrint – MaleCNS v1.0 (`male-cns:v1.0`)](https://neuprint.janelia.org)</mark>
     * **Descrição curta**: <mark>`Conectoma da Mosca-da-Fruta (Drosófila) macho, onde cada nodo é um neurônio e cada conexão uma sinapse`</mark>
-2. **Dataset 2**: <mark>`FlyWire Conectome`</mark>
+2. **Dataset 2**: <mark>[FlyWire v783 – conexões (Shiu et al. 2024)](https://github.com/philshiu/Drosophila_brain_model) e [FlyWire v783 – anotações e posições dos neurônios (Schlegel et al. 2024)](https://github.com/flyconnectome/flywire_annotations)</mark>
     * **Descrição curta**: <mark>`Conectoma da Mosca-da-Fruta fêmea, cada nodo é um neurônio e cada conexão uma sinapse`</mark>
-3. ...
 
 ## Código-fonte da visualização
 
@@ -29,8 +28,8 @@
 >
 > - Indique abaixo onde está, dentro deste repositório, o código-fonte usado para gerar a visualização.
 
-- **Arquivo principal**: <mark>`<preencher>`</mark>
-- **Arquivos complementares (se houver)**: <mark>`<preencher>`</mark>
+- **Arquivo principal**: <mark>[`codigo/mapa_comunidades.py`](codigo/mapa_comunidades.py)</mark>
+- **Arquivos complementares (se houver)**: <mark>[`dados/femea_neuronios.csv.gz`](dados/femea_neuronios.csv.gz), [`dados/macho_neuronios.csv.gz`](dados/macho_neuronios.csv.gz), [`dados/comunidades.csv`](dados/comunidades.csv)</mark>
 
 ## Imagem da visualização gerada
 
@@ -39,9 +38,9 @@
 > - Insira aqui uma imagem da visualização criada por você. Troque `imagem-da-visualizacao.png` pelo caminho correto do arquivo no repositório. 
 > - Se você criou alguma visualização interativa, então descreva aqui como acessá-la. Por exemplo, se for uma página HTML, coloque o link, ou se for uma visualização 3D, descreva como compilar e executar o código. 
 
-<mark>`<preencher abaixo>`</mark>
+<mark>Imagem estática gerada por `python codigo/mapa_comunidades.py` (requer pandas, numpy e matplotlib).</mark>
 
-![Visualização resultante](conectomas_comunidades.png)
+![Visualização resultante](mapa_comunidades.png)
 
 ## Descrição da visualização
 
