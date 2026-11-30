@@ -1,14 +1,8 @@
-sex,community,name,color,neurons,matches female
-female,0,Optic lobe (R),#2a78d6,44811,
-female,1,Optic lobe (L),#eb6834,43368,
-female,2,Mushroom body,#1baf7a,14906,
-female,3,Central brain 1,#eda100,14313,
-female,4,Central brain 2,#e87ba4,7764,
-female,5,Mechanosensory,#008300,4266,
-female,6,Central complex,#4a3aa7,2923,
-male,0,Optic lobe (R),#2a78d6,49978,0.0
-male,1,Optic lobe (L),#eb6834,49314,1.0
-male,2,Mushroom body,#1baf7a,17909,2.0
-male,3,Central brain 1,#eda100,14064,3.0
-male,4,Central brain 2,#e87ba4,9062,4.0
-male,5,Central complex,#4a3aa7,3025,6.0
+community,nome,neuronios_femea,comunidade_macho,neuronios_macho,composicao_femea,neuropilos_macho,destino_no_macho,destino_no_macho_frac
+0,Lobo óptico direito,44811,0,49978,91% visuais · 100% lado direito,ME 55% · LO 26% · LOP 13%,0,0.991
+1,Lobo óptico esquerdo,43368,1,49314,94% visuais · 100% lado esquerdo,ME 56% · LO 26% · LOP 12%,1,0.992
+2,Olfato e corpo cogumelar,14906,2,17909,34% Kenyon · 15% olfativos,SLP 18% · AL 16% · SMP 16%,2,0.98
+3,Cérebro ventral,14313,3,14064,69% centrais · 12% asc./desc.,GNG 22% · SPS 8% · LAL 6%,3,0.689
+4,Protocérebro ventrolateral,7764,4,9062,71% centrais · 6% asc./desc.,AVLP 36% · PVLP 16% · ICL 6%,4,0.885
+5,Mecanossensorial,4266,,0,34% mecanossens. · 9% gustat.,,3,0.882
+6,Complexo central,2923,5,3025,88% do complexo central,FB 52% · EB 19% · PB 7%,6,0.879

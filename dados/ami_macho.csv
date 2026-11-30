@@ -1,0 +1,17 @@
+method,param,k,cell_type,hemilineage
+Leiden,0.1,3,0.1422,0.0523
+Leiden,0.25,5,0.1855,0.2466
+Leiden,0.5,6,0.2179,0.3012
+Leiden,1.0,12,0.2651,0.358
+Leiden,2.0,23,0.3115,0.3797
+Leiden,4.0,49,0.3416,0.4181
+Leiden,8.0,104,0.3657,0.4545
+Infomap,,477,0.3365,0.4426
+Spatial k-means,3.0,3,0.0502,0.0355
+Spatial k-means,5.0,5,0.0876,0.1007
+Spatial k-means,6.0,6,0.097,0.0902
+Spatial k-means,12.0,12,0.1739,0.2871
+Spatial k-means,23.0,23,0.2311,0.3909
+Spatial k-means,49.0,49,0.258,0.4717
+Spatial k-means,104.0,104,0.2611,0.5232
+Spatial k-means,477.0,477,0.2492,0.5667
