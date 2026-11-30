@@ -10,6 +10,7 @@ Saída (pasta dados/):
       em vista frontal (x: direita da mosca à esquerda do leitor; y: dorsal para cima; z: profundidade).
       Sem soma dentro do volume (sobretudo neurônios sensoriais, cujo corpo fica na antena, no olho
       etc.): x, y, z vazios.
+      No macho, x, y, z também ficam vazios quando o corpo está no cordão ventral (soma_no_cordao).
       No macho: com_femea = comunidade da fêmea que corresponde à comunidade do macho;
                 com_tipo_femea = comunidade da fêmea onde está o tipo celular (× lado) do neurônio.
   comunidades.csv     nome de cada comunidade da fêmea e a evidência usada para dar o nome
@@ -35,6 +36,7 @@ RES = "0.5"                       # resolução grossa usada na figura
 MIN_FRAC = 0.01                   # comunidades com < 1% dos neurônios = "pequenas"
 VISUAIS = ["optic", "visual_projection", "visual_centrifugal"]
 PARTES_MB = {"CA", "PED", "aL", "a'L", "bL", "b'L", "gL"}     # cálice, pedúnculo e lobos do corpo cogumelar
+Y_CORDAO, Z_CORDAO = -440, 400    # macho (µm, vista frontal): corpos abaixo ou atrás disso estão no cordão ventral
 
 # Nomes dados por mim depois de olhar a composição de cada comunidade (impressa ao rodar o script).
 # O algoritmo não viu nenhum rótulo: os nomes são só descrições.
@@ -87,6 +89,9 @@ def main():
     mac = pm.join(mt, on="bodyId").rename(columns={"bodyId": "id", f"leiden_{RES}_seed1": "community"})
     mac["lado"] = mac.side_any
     mac[["x", "y", "z"]] = vista_frontal(mac.soma_x, mac.soma_y, mac.soma_z, mac.lado).to_numpy()
+    # neurônios ascendentes com corpo no cordão ventral (abaixo ou atrás do cérebro): sem posição no cérebro
+    mac["soma_no_cordao"] = (mac.y < Y_CORDAO) | (mac.z > Z_CORDAO)
+    mac.loc[mac.soma_no_cordao, ["x", "y", "z"]] = np.nan
 
     # ---------------------------------------------------------------- tipos casados entre os sexos
     # unidade = tipo celular × lado, como no notebook 02 da pesquisa
@@ -161,7 +166,7 @@ def main():
         print(f"{nome}: {len(out):,} neurônios, {out.x.notna().sum():,} com soma")
 
     salvar(fem, "femea_neuronios.csv.gz", [])
-    salvar(mac, "macho_neuronios.csv.gz", ["dimorphism", "com_femea", "com_tipo_femea"])
+    salvar(mac, "macho_neuronios.csv.gz", ["dimorphism", "com_femea", "com_tipo_femea", "soma_no_cordao"])
 
     # ---------------------------------------------------------------- fiação × posição
     af = pd.read_csv(SAIDAS / "ami_scores.csv").rename(columns={"ito_lee_hemilineage": "hemilineage"})

@@ -31,8 +31,6 @@ FONTES = [f for f in ("Inter", "Segoe UI", "DejaVu Sans") if f in _instaladas] o
 plt.rcParams.update({"font.family": FONTES, "font.size": 11,
                      "figure.facecolor": BG, "axes.facecolor": BG, "savefig.facecolor": BG})
 
-Y_CORTE = -440     # macho: abaixo disso estão corpos celulares no cordão ventral, fora do cérebro
-
 # ---------------------------------------------------------------- dados
 com = pd.read_csv(DADOS / "comunidades.csv").set_index("community")
 NOMES = com.nome.to_dict()
@@ -43,12 +41,11 @@ mac = pd.read_csv(DADOS / "macho_neuronios.csv.gz")
 fem["com"] = fem.community.where(fem.community.isin(ORDEM), -1)
 mac["com"] = mac.com_femea                            # cor do macho = comunidade da fêmea correspondente
 
-# só neurônios com corpo celular dentro do volume; no macho, também se cortam os do cordão ventral
-f_sem_soma, m_sem_soma = int(fem.x.isna().sum()), int(mac.x.isna().sum())
+# só neurônios com corpo celular dentro do cérebro (no macho, os do cordão ventral já vêm sem posição)
+m_vnc = int(mac.soma_no_cordao.sum())
+f_sem_soma, m_sem_soma = int(fem.x.isna().sum()), int(mac.x.isna().sum()) - m_vnc
 fem = fem.dropna(subset=["x", "y"])
 mac = mac.dropna(subset=["x", "y"])
-m_vnc = int((mac.y < Y_CORTE).sum())
-mac = mac[mac.y >= Y_CORTE]
 
 # mesma escala (µm) e mesmo enquadramento para os dois cérebros, cada um centrado
 for d in (fem, mac):
@@ -212,7 +209,7 @@ for j, ((rot, rot_nome), sexo) in enumerate([(r, s) for r in ROTULOS for s in am
 
 nota = (f"Neurônios sem corpo celular dentro do volume (sobretudo sensoriais, cujo corpo fica na antena, no olho etc.) "
         f"não aparecem: {pt(f_sem_soma)} na fêmea e {pt(m_sem_soma)} no macho; no macho também ficam de fora "
-        f"{pt(m_vnc)} neurônios com corpo no cordão ventral (abaixo do cérebro). Cores do macho = comunidade da fêmea "
+        f"{pt(m_vnc)} neurônios com corpo no cordão ventral (abaixo e atrás do cérebro). Cores do macho = comunidade da fêmea "
         "à qual cada comunidade do macho corresponde (pelo tipo celular dos neurônios). As coordenadas dos dois "
         "conjuntos de dados não foram alinhadas a um mesmo modelo de cérebro, por isso a forma dos dois cérebros não "
         "é diretamente comparável (a fêmea aparece mais achatada). Painéis de baixo: posição = um ponto do neurônio "
