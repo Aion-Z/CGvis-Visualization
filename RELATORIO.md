@@ -55,7 +55,7 @@
 
 <mark> Meio: Isolamento dos nodos de cada uma das sete principais comunidades na fêmea (linha superior) e no macho (linha inferior), destacando os neurópilos e classes celulares predominantes em cada grupo. A comunidade "mecanossensorial" (vermelho) não é detectada como um grupo isolado no macho, onde tais neurônios integram em sua maioria o cérebro ventral.
 
-<mark> Inferior: Curvas de concordância usando Índice de Informação Mútua Ajustada (AMI) no eixo vertical variando entre 0 a 0,6. Essas curvas são em função do número de grupos (eixo horizontal em escala log, de 3 a 300). Comparam-se agrupamentos baseados na conectividade (linha preta) versus proximidade física (linha laranja, feita usando k-means) para prever a identidade biológica dos neurônios. As áreas sombreadas em cinza representam o tipo celular, as laranjas representam a proximidade espacial. `</mark>
+<mark> Inferior: Curvas de concordância usando Índice de Informação Mútua Ajustada (AMI) no eixo vertical variando entre 0 a 0,6. Essas curvas são em função do número de grupos (eixo horizontal em escala log, de 3 a 300). Comparam-se agrupamentos baseados na conectividade (linha preta) versus proximidade física (linha laranja, feita usando k-means) para prever a identidade biológica dos neurônios. As áreas sombreadas em cinza representam o tipo celular, as laranjas representam a proximidade espacial. </mark>
 
 ### Conclusão demonstrada pela visualização
 
