@@ -1,2 +1,4 @@
 __pycache__/
 codigo/pipeline/saidas/cache/
+.venv/
+.env

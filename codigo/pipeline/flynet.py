@@ -258,11 +258,13 @@ def match_types(male_flywire_type: pd.Series, female_cell_type: pd.Series):
 
 
 def majority(labels: pd.Series, groups: pd.Series, min_n=1):
-    """Most common label per group (and its share), ignoring missing groups."""
+    """Most common label per group; ties use the smallest label. Ignore missing groups."""
     df = pd.DataFrame({"g": groups.values, "l": labels.values}).dropna()
     counts = df.groupby(["g", "l"]).size().rename("n").reset_index()
     tot = counts.groupby("g").n.sum()
-    top = counts.sort_values("n", ascending=False).drop_duplicates("g").set_index("g")
+    # Explicit tie-breaking keeps the result independent of unstable sort ordering
+    # (which can differ between NumPy versions and platforms).
+    top = counts.sort_values(["n", "l"], ascending=[False, True]).drop_duplicates("g").set_index("g")
     top["share"] = top.n / tot.reindex(top.index)
     top["size"] = tot.reindex(top.index)
     return top[top["size"] >= min_n][["l", "share", "size"]]

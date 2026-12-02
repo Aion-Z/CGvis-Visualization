@@ -162,7 +162,7 @@ def main():
     def salvar(df, nome, extra):
         out = df[["id", "super_class", "cell_class", "cell_type", "community", *extra, "x", "y", "z"]].copy()
         out[["x", "y", "z"]] = out[["x", "y", "z"]].round(2)
-        out.to_csv(DADOS / nome, index=False, compression="gzip")
+        out.to_csv(DADOS / nome, index=False, compression={"method": "gzip", "mtime": 0})
         print(f"{nome}: {len(out):,} neurônios, {out.x.notna().sum():,} com soma")
 
     salvar(fem, "femea_neuronios.csv.gz", [])

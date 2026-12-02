@@ -1,7 +1,7 @@
 """Versão 3D interativa do mapa de comunidades (fêmea e macho lado a lado), em HTML.
 
 Entrada: ../dados (gerada por codigo/preparar_dados.py)
-Saída:   ../visualizacao_3d.html   (abre em qualquer navegador; carrega o Plotly pela internet)
+Saída:   ../visualizacao_3d.html   (arquivo completo, abre no navegador sem internet)
 
 Uso:  python codigo/visualizacao_3d.py      (precisa de pandas, numpy e plotly)
 """
@@ -80,24 +80,15 @@ for cena in ("scene", "scene2"):
         xaxis=dict(eixo, range=faixa["x"]), yaxis=dict(eixo, range=faixa["y"]), zaxis=dict(eixo, range=faixa["z"]),
         aspectmode="manual", aspectratio=proporcao, camera=camera, bgcolor=BG, dragmode="turntable")})
 
-fig.update_annotations(font=dict(size=16, color=INK, family=FONTE), y=0.93)
+fig.update_annotations(font=dict(size=16, color=INK, family=FONTE), y=1.0)
 fig.update_layout(
-    title=dict(text="<b>Comunidades da rede de neurônios da mosca-da-fruta, em 3D</b>"
-                    "<br><span style='font-size:13px;color:#52514e'>cada ponto é o corpo celular de um neurônio · "
-                    "cada cor é um grupo encontrado só pelas conexões (Leiden), sem usar a posição · "
-                    "cores do macho = comunidade correspondente na fêmea</span>",
-               x=0.02, y=0.975, font=dict(size=20, color=INK, family=FONTE)),
     paper_bgcolor=BG, plot_bgcolor=BG, font=dict(family=FONTE, color=INK),
-    margin=dict(l=10, r=10, t=95, b=55),
+    margin=dict(l=10, r=10, t=45, b=165),
     legend=dict(title=dict(text="<b>Comunidade</b> (clique para ligar/desligar,<br>duplo clique para isolar)",
                            font=dict(size=12)),
                 itemsizing="constant", font=dict(size=13), bgcolor="rgba(252,252,251,0.85)",
-                x=0.5, xanchor="center", y=0.02, yanchor="bottom", orientation="h"),
+                x=0.5, xanchor="center", y=-0.06, yanchor="top", orientation="h"),
     hoverlabel=dict(font=dict(family=FONTE, size=13), bgcolor="white"),
-    annotations=list(fig.layout.annotations) + [dict(
-        text="arraste para girar (os dois cérebros giram juntos) · role para aproximar · passe o mouse num ponto "
-             "para ver o tipo celular · neurônios sem corpo celular dentro do cérebro não aparecem",
-        x=0.5, y=-0.045, xref="paper", yref="paper", showarrow=False, font=dict(size=12, color=INK2))],
 )
 
 # gira as duas cenas juntas
@@ -116,8 +107,46 @@ gd.on('plotly_relayout', function (e) {
 """
 
 out = ROOT / "visualizacao_3d.html"
-fig.write_html(out, include_plotlyjs="cdn", full_html=True, post_script=SINCRONIA,
-               default_width="100%", default_height="96vh",
-               config={"displaylogo": False, "responsive": True,
-                       "modeBarButtonsToRemove": ["resetCameraLastSave3d"]})
+grafico = fig.to_html(include_plotlyjs=True, full_html=False, post_script=SINCRONIA,
+                     div_id="comunidades-3d", default_width="100%", default_height="78vh",
+                     config={"displaylogo": False, "responsive": True,
+                             "modeBarButtonsToRemove": ["resetCameraLastSave3d"]})
+pagina = """<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comunidades da mosca-da-fruta · visualização 3D</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #fcfcfb; color: #0b0b0b;
+           font-family: "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 1600px; margin: 0 auto; }
+    h1 { margin: 0 0 12px; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.25; }
+    p { color: #52514e; line-height: 1.5; margin: 8px 0; }
+    #comunidades-3d { min-height: 640px; }
+    footer { border-top: 1px solid #e1e0d9; padding-top: 10px; font-size: 14px; }
+    @media (max-width: 600px) { body { padding: 12px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Comunidades da rede de neurônios da mosca-da-fruta, em 3D</h1>
+  <p>Cada ponto é o corpo celular de um neurônio. Cada cor é um grupo encontrado só pelas
+     conexões (Leiden), sem usar a posição. Cores do macho = comunidade correspondente na fêmea.</p>
+  <p>Arraste para girar os dois cérebros juntos; role para aproximar. Passe o mouse em um ponto
+     para ver o tipo celular. Na legenda, clique para ligar/desligar ou dê dois cliques para isolar.</p>
+  <noscript>Ative JavaScript no navegador para usar a visualização interativa.</noscript>
+  <!-- GRAFICO -->
+  <footer>
+    <p>Neurônios sem corpo celular dentro do cérebro não aparecem. As coordenadas dos dois
+       conjuntos não foram alinhadas ao mesmo modelo de cérebro: as formas não são diretamente
+       comparáveis. A camada mecanossensorial do macho destaca os mesmos tipos celulares da
+       comunidade da fêmea; ela começa desligada.</p>
+    <p>Arquivo completo: os dados e o Plotly estão incluídos; não é necessária conexão com a internet.</p>
+  </footer>
+</main>
+</body>
+</html>
+"""
+out.write_text(pagina.replace("<!-- GRAFICO -->", grafico), encoding="utf-8")
 print(f"salvo em {out} ({out.stat().st_size / 1e6:.1f} MB)")
